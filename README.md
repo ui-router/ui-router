@@ -18,6 +18,27 @@ npm run docs:verify
 
 The [CI workflow](.github/workflows/ci.yml) also runs the ordinary example browser tests, including the remaining Cypress lane. It is maintained directly.
 
+## Issues
+
+Select each affected package when you [report a bug or request a feature](https://github.com/ui-router/ui-router/issues/new/choose). Choose **Unsure** if you need help identifying the package. Maintainers can bookmark the queues below or save the same filters in the Issues sidebar.
+
+| Package | Open issues |
+| --- | --- |
+| `@uirouter/core` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Acore%22) |
+| `@uirouter/angular` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Aangular%22) |
+| `@uirouter/angular-hybrid` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Aangular-hybrid%22) |
+| `@uirouter/angularjs` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Aangularjs%22) |
+| `@uirouter/react` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Areact%22) |
+| `@uirouter/react-hybrid` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Areact-hybrid%22) |
+| `@uirouter/dsr` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Adsr%22) |
+| `@uirouter/redux` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Aredux%22) |
+| `@uirouter/rx` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Arx%22) |
+| `@uirouter/sticky-states` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Asticky-states%22) |
+| `@uirouter/visualizer` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Avisualizer%22) |
+| `@uirouter/publish-scripts` | [Browse](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Apublish-scripts%22) |
+
+[Issues that need a package](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22needs-package%22).
+
 ## Releases
 
 From the selected public package directory:

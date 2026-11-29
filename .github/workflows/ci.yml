@@ -29,6 +29,8 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24.19.0'
+      - name: Test package issue routing
+        run: node --test tools/test-issue-routing.cjs
       - run: "npm install --global npm@11.17.0 --ignore-scripts --no-audit --no-fund"
       - run: "npm ci --ignore-scripts --no-audit --no-fund"
       - run: "npm run verify:tooling-versions"

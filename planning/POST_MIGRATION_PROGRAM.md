@@ -353,6 +353,11 @@ release/history preservation check, and its redirect wording.  Apply those
 sixteen changes one by one under explicit maintainer approval; never delete
 history or rely on an organization-wide blanket switch.
 
+After package issue routing goes live, review the old trackers with their
+maintainers and migrate non-stale issues into the monorepo. Apply the
+affected package labels and preserve a link between each original and its
+destination. Agree on what counts as stale during that follow-on phase.
+
 ## Immediate implementation order
 
 1. Finish P01's remaining existing ESLint declarations and record

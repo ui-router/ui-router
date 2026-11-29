@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest a change to UI-Router.
+labels: [enhancement, needs-package]
+body:
+  - type: dropdown
+    id: packages
+    attributes:
+      label: Affected packages
+      description: Select the packages you use where you see this issue. For angular-ui-router, choose @uirouter/angularjs.
+      multiple: true
+      options:
+        - "@uirouter/core"
+        - "@uirouter/angular"
+        - "@uirouter/angular-hybrid"
+        - "@uirouter/angularjs"
+        - "@uirouter/react"
+        - "@uirouter/react-hybrid"
+        - "@uirouter/dsr"
+        - "@uirouter/redux"
+        - "@uirouter/rx"
+        - "@uirouter/sticky-states"
+        - "@uirouter/visualizer"
+        - "@uirouter/publish-scripts"
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would you like UI-Router to support this?
+      description: An example of the desired behavior or API is welcome.
+    validations:
+      required: true

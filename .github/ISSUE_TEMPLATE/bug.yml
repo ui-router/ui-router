@@ -1,0 +1,46 @@
+name: Bug report
+description: Report unexpected UI-Router behavior.
+labels: [bug, needs-package]
+body:
+  - type: dropdown
+    id: packages
+    attributes:
+      label: Affected packages
+      description: Select the packages you use where you see this issue. For angular-ui-router, choose @uirouter/angularjs.
+      multiple: true
+      options:
+        - "@uirouter/core"
+        - "@uirouter/angular"
+        - "@uirouter/angular-hybrid"
+        - "@uirouter/angularjs"
+        - "@uirouter/react"
+        - "@uirouter/react-hybrid"
+        - "@uirouter/dsr"
+        - "@uirouter/redux"
+        - "@uirouter/rx"
+        - "@uirouter/sticky-states"
+        - "@uirouter/visualizer"
+        - "@uirouter/publish-scripts"
+        - Unsure
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Package and framework versions
+      placeholder: "@uirouter/react 1.0.8, React 19"
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include a minimal example or a link if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

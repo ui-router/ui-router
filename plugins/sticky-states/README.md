@@ -127,3 +127,7 @@ This project was ported from the [UI-Router Extras project](//christopherthielen
 For more information, see the ui-router extras documentation: http://christopherthielen.github.io/ui-router-extras/#/sticky
 
 TODO: Rewrite docs
+
+## Issues
+
+[Report an issue](https://github.com/ui-router/ui-router/issues/new/choose) · [Browse open issues](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Asticky-states%22)

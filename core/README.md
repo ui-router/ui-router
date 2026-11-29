@@ -86,4 +86,4 @@ Note: do not model your own router off this example, it is meant to show only th
 
 ## Getting help
 
-[Create an issue](https://github.com/ui-router/core/issues) or contact us on [Gitter](https://gitter.im/angular-ui/ui-router).
+[Report an issue](https://github.com/ui-router/ui-router/issues/new/choose) · [Browse open issues](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Acore%22) or contact us on [Gitter](https://gitter.im/angular-ui/ui-router).

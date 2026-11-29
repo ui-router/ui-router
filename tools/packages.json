@@ -641,6 +641,7 @@
         "directory": ".",
         "allowed": [
           "package.json",
+          "README.md",
           "artifact_tagging.js",
           "docgen_via_docker.sh",
           "ensure_clean_master.js",

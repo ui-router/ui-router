@@ -6,7 +6,7 @@ body:
     id: packages
     attributes:
       label: Affected packages
-      description: Select the packages you use where you see this issue. For angular-ui-router, choose @uirouter/angularjs.
+      description: Choose a package, then reopen the dropdown to add another. Your previous selections stay checked. For angular-ui-router, choose @uirouter/angularjs.
       multiple: true
       options:
         - "@uirouter/core"

@@ -20,7 +20,7 @@ The [CI workflow](.github/workflows/ci.yml) also runs the ordinary example brows
 
 ## Issues
 
-Select each affected package when you [report a bug or request a feature](https://github.com/ui-router/ui-router/issues/new/choose). Choose **Unsure** if you need help identifying the package. Maintainers can bookmark the queues below or save the same filters in the Issues sidebar.
+Select each affected package when you [report a bug or request a feature](https://github.com/ui-router/ui-router/issues/new/choose). Choose **Unsure** if you need help identifying the package. Maintainers can bookmark a queue below or pin a [shared package view](https://github.com/ui-router/ui-router/issues/views) in the Issues sidebar.
 
 | Package | Open issues |
 | --- | --- |

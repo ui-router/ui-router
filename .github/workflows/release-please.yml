@@ -52,7 +52,7 @@ jobs:
           JS
       - run: npm install --global npm@11.17.0 --ignore-scripts --no-audit --no-fund
       - run: npm ci --ignore-scripts --no-audit --no-fund
-      - run: npm run pack -- --cache=local:
+      - run: "npm run pack -- --cache=local:"
       - name: Install and test packed packages in the consumer fixture
         run: npm run test:packages
       - name: Rehearse selected tarball and verify npm integrity

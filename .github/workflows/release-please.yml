@@ -1,40 +1,79 @@
-name: Release proposals
+name: Publish rehearsal
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
+run-name: Publish dry run for React and React Hybrid
 permissions:
   contents: read
-concurrency:
-  group: release-please-main
-  cancel-in-progress: false
+
 jobs:
-  release-prs:
-    # Maintainers can test this workflow from a branch by manually dispatching it.
-    # Automatic runs remain main-only; all runs respect the enable switch.
-    if: vars.RELEASE_PLEASE_ENABLED == 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/')))
+  rehearse:
+    name: Dry run ${{ matrix.package }}@${{ matrix.version }}
     runs-on: ubuntu-24.04
-    timeout-minutes: 55
+    container: mcr.microsoft.com/playwright@sha256:c091b21d9fae78c76e85cd4356431e9b018402f172a214fc7d7a5e9a7e29d8ac
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - package: '@uirouter/react'
+            version: '1.0.9'
+            path: frameworks/react/uirouter-react
+            sha: b00b448fe5d7d7d0d6c7271a8f3ac93848b4fcea
+          - package: '@uirouter/react-hybrid'
+            version: '3.0.1'
+            path: frameworks/react-hybrid/uirouter-react-hybrid
+            sha: 8178c0efac72fcdaf9cd5318f856baca90b3ed10
+    env:
+      CI: '1'
+      HUSKY: '0'
+      PACKAGE_NAME: ${{ matrix.package }}
+      PACKAGE_VERSION: ${{ matrix.version }}
+      PACKAGE_PATH: ${{ matrix.path }}
+      SOURCE_SHA: ${{ matrix.sha }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
         with:
+          ref: ${{ matrix.sha }}
           persist-credentials: false
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '24.19.0'
+      - name: Verify selected candidate
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const { PACKAGE_NAME, PACKAGE_VERSION, PACKAGE_PATH } = process.env;
+          const pkg = require('./' + PACKAGE_PATH + '/package.json');
+          assert.equal(pkg.name, PACKAGE_NAME);
+          assert.equal(pkg.version, PACKAGE_VERSION);
+          assert.equal(require('./.release-please-manifest.json')[PACKAGE_PATH], PACKAGE_VERSION);
+          JS
       - run: npm install --global npm@11.17.0 --ignore-scripts --no-audit --no-fund
-      - run: npm ci --prefix .github/release-please --ignore-scripts --no-audit --no-fund
-      - uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349 # v2
-        id: app
-        with:
-          app-id: ${{ vars.RELEASE_PLEASE_APP_ID }}
-          private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
-          owner: ${{ github.repository_owner }}
-          repositories: ${{ github.event.repository.name }}
-          permission-contents: write
-          permission-pull-requests: write
-          permission-issues: write
-      # The runner calls only createPullRequests(): no tags, releases, or publications.
-      - run: node .github/release-please/run.mjs
-        env:
-          RELEASE_PLEASE_TOKEN: ${{ steps.app.outputs.token }}
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run pack -- --cache=local:
+      - name: Install and test packed packages in the consumer fixture
+        run: npm run test:packages
+      - name: Rehearse selected tarball and verify npm integrity
+        run: |
+          set -eu
+          set -- "$PACKAGE_PATH"/.artifacts/packages/*.tgz
+          test "$#" -eq 1 && test -f "$1"
+          export TARBALL="$GITHUB_WORKSPACE/$1"
+          cd "$RUNNER_TEMP"
+          npm publish "$TARBALL" --dry-run --offline --ignore-scripts --access public --tag latest --userconfig=/dev/null --json > npm-dry-run.json
+          node <<'JS'
+          const assert = require('node:assert/strict');
+          const { readFileSync, appendFileSync } = require('node:fs');
+          const { createHash } = require('node:crypto');
+          const { PACKAGE_NAME, PACKAGE_VERSION, SOURCE_SHA, TARBALL, GITHUB_STEP_SUMMARY } = process.env;
+          const report = JSON.parse(readFileSync('npm-dry-run.json', 'utf8'));
+          assert.deepEqual(Object.keys(report), [PACKAGE_NAME]);
+          const pkg = report[PACKAGE_NAME];
+          assert.equal(pkg.version, PACKAGE_VERSION);
+          assert.equal(pkg.integrity, 'sha512-' + createHash('sha512').update(readFileSync(TARBALL)).digest('base64'));
+          const summary = [pkg.id, 'Source ' + SOURCE_SHA, pkg.entryCount + ' files, ' + pkg.size + ' bytes', pkg.integrity];
+          console.log(summary.join('\n'));
+          appendFileSync(GITHUB_STEP_SUMMARY, summary.join('\n\n') + '\n');
+          JS

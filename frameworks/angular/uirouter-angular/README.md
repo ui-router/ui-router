@@ -8,7 +8,7 @@
 **[API Docs](https://ui-router.github.io/ng2/docs/latest/)** |
 **[Guides](https://ui-router.github.io/guide)** |
 **[Sample App](http://ui-router.github.io/resources/sampleapp/) |**
-**[Report an Issue](https://github.com/ui-router/ng2/blob/master/CONTRIBUTING.md#report-an-issue) |**
+[Report an issue](https://github.com/ui-router/ui-router/issues/new/choose) · [Browse open issues](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Aangular%22) |
 **[Contribute](https://github.com/ui-router/ng2/blob/master/CONTRIBUTING.md#contribute) |**
 **[Help!](http://stackoverflow.com/questions/ask?tags=@uirouter/angular)**
 

@@ -146,3 +146,7 @@ It then provides the state context to its children using React props.
 The `<react-ui-view-adapter>` wraps a React `UIView` component.
 When the react `UIView` is filled by a state's react component, the `react-ui-view-adapter` gets the state context for the newly filled `UIView`.
 It then provides that context to AngularJS components using AngularJS DOM data.
+
+## Issues
+
+[Report an issue](https://github.com/ui-router/ui-router/issues/new/choose) · [Browse open issues](https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Areact-hybrid%22)

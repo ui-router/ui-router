@@ -1,0 +1,39 @@
+name: Feature request
+description: Suggest a change to UI-Router.
+labels: [enhancement, needs-package]
+body:
+  - type: dropdown
+    id: packages
+    attributes:
+      label: Affected packages
+      description: Choose a package, then reopen the dropdown to add another. Your previous selections stay checked.
+      multiple: true
+      options:
+        - "Core: Router engine"
+        - "Framework: Angular"
+        - "Framework: AngularJS"
+        - "Framework: React"
+        - "Hybrid: AngularJS + Angular"
+        - "Hybrid: AngularJS + React"
+        - "Plugin: Deep State Redirect (DSR)"
+        - "Plugin: Redux"
+        - "Plugin: Rx"
+        - "Plugin: Sticky States"
+        - "Plugin: Visualizer"
+        - "Tooling: Publish Scripts"
+        - Unsure
+    validations:
+      required: true
+  - type: textarea
+    id: use-case
+    attributes:
+      label: What are you trying to do?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: How would you like UI-Router to support this?
+      description: An example of the desired behavior or API is welcome.
+    validations:
+      required: true

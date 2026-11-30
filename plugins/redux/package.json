@@ -10,7 +10,7 @@
   "author": "Marco Botto",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/ui-router/ui-router/issues"
+    "url": "https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Aredux%22"
   },
   "homepage": "https://github.com/ui-router/ui-router/tree/main/plugins/redux#readme",
   "main": "./dist/index.cjs",

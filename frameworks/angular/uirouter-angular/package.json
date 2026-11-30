@@ -43,7 +43,7 @@
     "directory": "frameworks/angular/uirouter-angular"
   },
   "bugs": {
-    "url": "https://github.com/ui-router/ui-router/issues"
+    "url": "https://github.com/ui-router/ui-router/issues?q=is%3Aissue%20is%3Aopen%20label%3A%22pkg%3Aangular%22"
   },
   "engines": {
     "node": ">=6.0.0"

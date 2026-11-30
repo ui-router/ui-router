@@ -60,4 +60,4 @@ Release Please is being set up to propose independent package releases. See [dra
 
 The monorepo migration is accepted. The migration specification, immutable snapshots, proof bundles, validators, and rehearsal machinery are preserved in [the pre-cleanup Git tree](https://github.com/ui-router/ui-router/tree/82bbde2ab). Normal CI tests current source and tarballs rather than revalidating that historical checkpoint.
 
-The [post-migration program](planning/POST_MIGRATION_PROGRAM.md) tracks remaining tooling convergence, documentation, and eventual repository transitions. Those are follow-up work, not unfinished migration acceptance. Production publishing and repository transitions require maintainer approval.
+The [planning index](planning/README.md) links to the [issue migration and archival tracker](planning/ISSUE_MIGRATION_PLAN.md). The [post-migration program](planning/POST_MIGRATION_PROGRAM.md) tracks remaining tooling convergence, documentation, and eventual repository transitions. Those are follow-up work, not unfinished migration acceptance. Production publishing and repository transitions require maintainer approval.

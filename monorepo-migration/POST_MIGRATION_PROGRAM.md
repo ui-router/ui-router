@@ -290,7 +290,7 @@ does not rewrite those historical contracts or label old proof as current.
 Publishing rehearsal and individual npm authentication follow that work.
 
 The local continuation adds a separate candidate version plan; see
-[`release/README.md`](../release/README.md). After preparation,
+[`release/README.md`](https://github.com/ui-router/ui-router/blob/82bbde2ab696c6acc431de916429db8bcca28f3c/release/README.md). After preparation,
 `node tools/prepare-release-validation.mjs --base <full-source-commit> --package <selected-package> --write`
 records the draft version/dependency changes for review. Current workspace
 validation consumes that plan without changing the migration classification,

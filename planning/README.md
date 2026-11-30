@@ -10,4 +10,4 @@ Use the [issue migration and archival plan](ISSUE_MIGRATION_PLAN.md) to track th
 | [Release Please compatibility check](RELEASE_PLEASE_COMPATIBILITY.md) | Experiments with package history, dependency ranges, and the shared lockfile |
 | [React Hybrid tag restoration](REACT_HYBRID_3_TAG_RESTORATION.md) | How the 3.0.0 tag and its upstream ancestry were restored after import |
 
-The [pre-cleanup Git tree](https://github.com/ui-router/ui-router/tree/82bbde2ab696c6acc431de916429db8bcca28f3c) preserves the original migration specification and acceptance records. For day-to-day release operations, see the [release instructions](../README.md#releases) and [Release Please setup guide](../planning/RELEASE_PLEASE_SETUP.md).
+The [pre-cleanup Git tree](https://github.com/ui-router/ui-router/tree/82bbde2ab696c6acc431de916429db8bcca28f3c) preserves the original migration specification and acceptance records. For day-to-day release operations, see the [release instructions](../README.md#releases) and [Release Please setup guide](RELEASE_PLEASE_SETUP.md).

@@ -7,7 +7,7 @@ publications were created by these experiments.
 Update: further testing found that built-in `extra-files` JSON updates can handle
 independent compatible version bumps after the remaining exact example pin is
 removed. This supersedes the custom lock-refresh recommendation below; see
-[the current setup](../planning/RELEASE_PLEASE_SETUP.md#how-the-shared-lock-is-updated).
+[the current setup](RELEASE_PLEASE_SETUP.md#how-the-shared-lock-is-updated).
 
 Update on November 24, 2026: [PR #49](https://github.com/ui-router/ui-router/pull/49)
 restores the late upstream React Hybrid 3.0.0 tag's ancestry separately. Merge it
@@ -64,7 +64,7 @@ versions, not new release candidates.
 
 The React Hybrid 3.0.0 tag was absent at this inspection. It has since been
 restored at the rewritten upstream release commit, rather than an unrelated
-monorepo SHA; see the [current setup](../planning/RELEASE_PLEASE_SETUP.md#review-the-first-proposals).
+monorepo SHA; see the [current setup](RELEASE_PLEASE_SETUP.md#review-the-first-proposals).
 The legacy `angular-ui-router` identity still needs its
 own registry/trust check before enabling dual publication. Registry state must
 be refreshed before activation.

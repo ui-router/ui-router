@@ -1,0 +1,1055 @@
+{
+  "snapshotDate": "2026-11-29",
+  "timezone": "Pacific/Honolulu",
+  "scope": "Open GitHub issues in the 16 original source repositories. Activity counts use GitHub updatedAt and include both cutoff dates.",
+  "sourceInventory": "https://github.com/ui-router/ui-router/blob/82bbde2ab696c6acc431de916429db8bcca28f3c/migration/sources.json",
+  "cutoffs": {
+    "updatedWithin12Months": "2025-11-29T10:00:00Z",
+    "updatedWithin24Months": "2024-11-29T10:00:00Z"
+  },
+  "totals": {
+    "repositories": 16,
+    "open": 92,
+    "updatedWithin12Months": 14,
+    "updatedWithin24Months": 17
+  },
+  "repositories": [
+    {
+      "repository": "ui-router/core",
+      "tracker": "https://github.com/ui-router/core/issues",
+      "suggestedPackageLabel": "pkg:core",
+      "directTransferWithinOrganization": true,
+      "open": 6,
+      "updatedWithin12Months": 3,
+      "updatedWithin24Months": 4,
+      "issues": [
+        {
+          "number": 850,
+          "title": "lazyLoad: URL-sourced transition to a replaced `.**` placeholder supersedes the `otherwise()` transition started by `sync()`",
+          "url": "https://github.com/ui-router/core/issues/850",
+          "createdAt": "2026-07-07T04:29:00Z",
+          "updatedAt": "2026-07-07T23:32:04Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 845,
+          "title": "Potential issues with regular expressions",
+          "url": "https://github.com/ui-router/core/issues/845",
+          "createdAt": "2025-07-24T09:08:35Z",
+          "updatedAt": "2025-12-30T23:56:35Z",
+          "commentCount": 5,
+          "labels": []
+        },
+        {
+          "number": 848,
+          "title": "UIRouterGlobals.transition type is incorrectly non-nullable",
+          "url": "https://github.com/ui-router/core/issues/848",
+          "createdAt": "2025-12-15T12:09:21Z",
+          "updatedAt": "2025-12-15T12:09:21Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 847,
+          "title": "Include additional framework support - Lit",
+          "url": "https://github.com/ui-router/core/issues/847",
+          "createdAt": "2025-10-10T16:16:59Z",
+          "updatedAt": "2025-10-10T16:16:59Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 843,
+          "title": "explicit file path in `import` and `export` statements in ES modules for better web-browser support",
+          "url": "https://github.com/ui-router/core/issues/843",
+          "createdAt": "2024-09-04T07:50:02Z",
+          "updatedAt": "2024-09-04T07:50:02Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 671,
+          "title": "Cannot read property 'when' of undefined",
+          "url": "https://github.com/ui-router/core/issues/671",
+          "createdAt": "2020-09-29T10:04:43Z",
+          "updatedAt": "2024-01-31T08:26:58Z",
+          "commentCount": 19,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "repository": "ui-router/dsr",
+      "tracker": "https://github.com/ui-router/dsr/issues",
+      "suggestedPackageLabel": "pkg:dsr",
+      "directTransferWithinOrganization": true,
+      "open": 0,
+      "updatedWithin12Months": 0,
+      "updatedWithin24Months": 0,
+      "issues": []
+    },
+    {
+      "repository": "ui-router/rx",
+      "tracker": "https://github.com/ui-router/rx/issues",
+      "suggestedPackageLabel": "pkg:rx",
+      "directTransferWithinOrganization": true,
+      "open": 0,
+      "updatedWithin12Months": 0,
+      "updatedWithin24Months": 0,
+      "issues": []
+    },
+    {
+      "repository": "ui-router/redux",
+      "tracker": "https://github.com/ui-router/redux/issues",
+      "suggestedPackageLabel": "pkg:redux",
+      "directTransferWithinOrganization": true,
+      "open": 5,
+      "updatedWithin12Months": 0,
+      "updatedWithin24Months": 0,
+      "issues": [
+        {
+          "number": 15,
+          "title": "Plugins can only be set via props, not by manually setting them on router instance.",
+          "url": "https://github.com/ui-router/redux/issues/15",
+          "createdAt": "2020-12-10T17:02:04Z",
+          "updatedAt": "2020-12-10T17:02:13Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 13,
+          "title": "Duplicate state registration on initialization",
+          "url": "https://github.com/ui-router/redux/issues/13",
+          "createdAt": "2020-07-03T05:38:18Z",
+          "updatedAt": "2020-08-29T15:26:39Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 12,
+          "title": "Action creator and middleware should accept TransitionOptions",
+          "url": "https://github.com/ui-router/redux/issues/12",
+          "createdAt": "2020-03-17T20:01:37Z",
+          "updatedAt": "2020-03-17T20:01:37Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 11,
+          "title": "Storing transition deregistration functions",
+          "url": "https://github.com/ui-router/redux/issues/11",
+          "createdAt": "2020-02-03T19:45:11Z",
+          "updatedAt": "2020-02-03T19:45:11Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 4,
+          "title": "How to properly use resolvers",
+          "url": "https://github.com/ui-router/redux/issues/4",
+          "createdAt": "2018-03-10T23:33:19Z",
+          "updatedAt": "2018-05-20T16:21:51Z",
+          "commentCount": 4,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "repository": "ui-router/sticky-states",
+      "tracker": "https://github.com/ui-router/sticky-states/issues",
+      "suggestedPackageLabel": "pkg:sticky-states",
+      "directTransferWithinOrganization": true,
+      "open": 0,
+      "updatedWithin12Months": 0,
+      "updatedWithin24Months": 0,
+      "issues": []
+    },
+    {
+      "repository": "ui-router/visualizer",
+      "tracker": "https://github.com/ui-router/visualizer/issues",
+      "suggestedPackageLabel": "pkg:visualizer",
+      "directTransferWithinOrganization": true,
+      "open": 10,
+      "updatedWithin12Months": 0,
+      "updatedWithin24Months": 0,
+      "issues": [
+        {
+          "number": 42,
+          "title": "RADIAL_EDGE && TREE_EDGE functions fail on missing node._parent (possible fix)",
+          "url": "https://github.com/ui-router/visualizer/issues/42",
+          "createdAt": "2018-02-03T22:26:37Z",
+          "updatedAt": "2018-02-14T16:58:06Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 30,
+          "title": "Error with Internet Explorer and .assign method",
+          "url": "https://github.com/ui-router/visualizer/issues/30",
+          "createdAt": "2017-02-08T16:15:32Z",
+          "updatedAt": "2017-10-19T17:05:47Z",
+          "commentCount": 2,
+          "labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 32,
+          "title": "a bug of visualizer.d.ts for ng2 ",
+          "url": "https://github.com/ui-router/visualizer/issues/32",
+          "createdAt": "2017-08-10T16:33:44Z",
+          "updatedAt": "2017-08-10T16:50:35Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 31,
+          "title": "Display custom data properties in Transition Popover",
+          "url": "https://github.com/ui-router/visualizer/issues/31",
+          "createdAt": "2017-05-30T17:35:19Z",
+          "updatedAt": "2017-05-30T17:35:19Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 21,
+          "title": "Right click should not trigger drag handler",
+          "url": "https://github.com/ui-router/visualizer/issues/21",
+          "createdAt": "2017-01-28T20:57:04Z",
+          "updatedAt": "2017-02-04T22:20:57Z",
+          "commentCount": 0,
+          "labels": [
+            "bug"
+          ]
+        },
+        {
+          "number": 22,
+          "title": "Transition tracing (debug)",
+          "url": "https://github.com/ui-router/visualizer/issues/22",
+          "createdAt": "2017-01-29T11:52:21Z",
+          "updatedAt": "2017-02-01T00:24:47Z",
+          "commentCount": 0,
+          "labels": [
+            "enhancement",
+            "help wanted"
+          ]
+        },
+        {
+          "number": 25,
+          "title": "Add horizontal layouts",
+          "url": "https://github.com/ui-router/visualizer/issues/25",
+          "createdAt": "2017-01-29T21:13:09Z",
+          "updatedAt": "2017-02-01T00:24:37Z",
+          "commentCount": 0,
+          "labels": [
+            "enhancement",
+            "help wanted"
+          ]
+        },
+        {
+          "number": 24,
+          "title": "[Improve toolbar][Group Transition History + State Visualizer]",
+          "url": "https://github.com/ui-router/visualizer/issues/24",
+          "createdAt": "2017-01-29T12:05:11Z",
+          "updatedAt": "2017-02-01T00:24:37Z",
+          "commentCount": 0,
+          "labels": [
+            "enhancement",
+            "help wanted"
+          ]
+        },
+        {
+          "number": 23,
+          "title": "click on an abstract state + state with params",
+          "url": "https://github.com/ui-router/visualizer/issues/23",
+          "createdAt": "2017-01-29T11:59:43Z",
+          "updatedAt": "2017-02-01T00:24:37Z",
+          "commentCount": 0,
+          "labels": [
+            "enhancement",
+            "help wanted"
+          ]
+        },
+        {
+          "number": 10,
+          "title": "[Feature][Chrome extension]",
+          "url": "https://github.com/ui-router/visualizer/issues/10",
+          "createdAt": "2016-08-13T12:47:23Z",
+          "updatedAt": "2016-08-13T16:37:57Z",
+          "commentCount": 1,
+          "labels": [
+            "enhancement",
+            "help wanted"
+          ]
+        }
+      ]
+    },
+    {
+      "repository": "angular-ui/ui-router",
+      "tracker": "https://github.com/angular-ui/ui-router/issues",
+      "suggestedPackageLabel": "pkg:angularjs",
+      "directTransferWithinOrganization": false,
+      "open": 22,
+      "updatedWithin12Months": 1,
+      "updatedWithin24Months": 2,
+      "issues": [
+        {
+          "number": 3844,
+          "title": "Documentation Broken",
+          "url": "https://github.com/angular-ui/ui-router/issues/3844",
+          "createdAt": "2022-02-01T19:59:47Z",
+          "updatedAt": "2025-12-04T10:55:39Z",
+          "commentCount": 2,
+          "labels": []
+        },
+        {
+          "number": 3849,
+          "title": "Is this library still being maintained?",
+          "url": "https://github.com/angular-ui/ui-router/issues/3849",
+          "createdAt": "2023-02-22T12:06:49Z",
+          "updatedAt": "2025-07-24T22:10:26Z",
+          "commentCount": 2,
+          "labels": []
+        },
+        {
+          "number": 3854,
+          "title": "Angular: StateService injected in custom library results in R3InjectorError",
+          "url": "https://github.com/angular-ui/ui-router/issues/3854",
+          "createdAt": "2023-06-27T10:53:06Z",
+          "updatedAt": "2024-08-02T15:36:44Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 3857,
+          "title": "str.split is nto a function",
+          "url": "https://github.com/angular-ui/ui-router/issues/3857",
+          "createdAt": "2023-09-13T02:08:36Z",
+          "updatedAt": "2024-05-23T10:02:52Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 3851,
+          "title": "V1.1.0 - TypeError: Cannot read properties of undefined (reading 'inherit')  ",
+          "url": "https://github.com/angular-ui/ui-router/issues/3851",
+          "createdAt": "2023-04-18T09:04:50Z",
+          "updatedAt": "2024-05-03T08:49:40Z",
+          "commentCount": 36,
+          "labels": []
+        },
+        {
+          "number": 3848,
+          "title": "Support for Standalone components",
+          "url": "https://github.com/angular-ui/ui-router/issues/3848",
+          "createdAt": "2023-02-22T11:53:58Z",
+          "updatedAt": "2023-08-21T03:35:33Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 3846,
+          "title": "dependency's version is not the same",
+          "url": "https://github.com/angular-ui/ui-router/issues/3846",
+          "createdAt": "2022-10-08T08:21:18Z",
+          "updatedAt": "2022-10-08T08:21:29Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 3841,
+          "title": "Transition Rejection : while upgrading angularjs from 1.5 to 1.8   using angular-route:1.0.0",
+          "url": "https://github.com/angular-ui/ui-router/issues/3841",
+          "createdAt": "2021-12-29T13:30:18Z",
+          "updatedAt": "2022-09-23T14:59:40Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 3816,
+          "title": "URL param with type date and default value null breaks",
+          "url": "https://github.com/angular-ui/ui-router/issues/3816",
+          "createdAt": "2020-07-27T14:43:40Z",
+          "updatedAt": "2022-07-26T10:21:02Z",
+          "commentCount": 3,
+          "labels": []
+        },
+        {
+          "number": 3834,
+          "title": "No services listed in 2.x docs",
+          "url": "https://github.com/angular-ui/ui-router/issues/3834",
+          "createdAt": "2021-08-17T08:17:17Z",
+          "updatedAt": "2022-04-19T07:12:34Z",
+          "commentCount": 2,
+          "labels": []
+        },
+        {
+          "number": 3772,
+          "title": "ui-view not updated at some point while change url very fast",
+          "url": "https://github.com/angular-ui/ui-router/issues/3772",
+          "createdAt": "2019-05-13T07:35:54Z",
+          "updatedAt": "2022-04-18T19:05:03Z",
+          "commentCount": 4,
+          "labels": [
+            "stale"
+          ]
+        },
+        {
+          "number": 3829,
+          "title": "Returning a promise on a $transaction changes URL in browser but not on returning false. URL should not change until promise is rejected or resolved. ",
+          "url": "https://github.com/angular-ui/ui-router/issues/3829",
+          "createdAt": "2021-04-27T12:36:11Z",
+          "updatedAt": "2022-04-18T19:05:02Z",
+          "commentCount": 1,
+          "labels": [
+            "stale"
+          ]
+        },
+        {
+          "number": 3827,
+          "title": "When resolving an onBefore promise, the previous state is removed while async resolves are still pending.",
+          "url": "https://github.com/angular-ui/ui-router/issues/3827",
+          "createdAt": "2021-03-24T21:05:24Z",
+          "updatedAt": "2022-04-18T19:05:02Z",
+          "commentCount": 1,
+          "labels": [
+            "stale"
+          ]
+        },
+        {
+          "number": 3830,
+          "title": "$urlRouterProvider.when is ignoring { priority: -1 }",
+          "url": "https://github.com/angular-ui/ui-router/issues/3830",
+          "createdAt": "2021-05-18T20:04:36Z",
+          "updatedAt": "2022-04-18T19:05:00Z",
+          "commentCount": 1,
+          "labels": [
+            "stale"
+          ]
+        },
+        {
+          "number": 3831,
+          "title": "Thank You (That's All)",
+          "url": "https://github.com/angular-ui/ui-router/issues/3831",
+          "createdAt": "2021-07-20T00:08:00Z",
+          "updatedAt": "2022-04-18T19:04:59Z",
+          "commentCount": 2,
+          "labels": [
+            "stale"
+          ]
+        },
+        {
+          "number": 3832,
+          "title": "ui-router core v6.0.7 does not work with IE version 21H1",
+          "url": "https://github.com/angular-ui/ui-router/issues/3832",
+          "createdAt": "2021-08-11T21:17:05Z",
+          "updatedAt": "2022-04-18T19:04:58Z",
+          "commentCount": 1,
+          "labels": [
+            "stale"
+          ]
+        },
+        {
+          "number": 3823,
+          "title": "Broken link for 0.x documentation in README ",
+          "url": "https://github.com/angular-ui/ui-router/issues/3823",
+          "createdAt": "2020-10-20T13:26:41Z",
+          "updatedAt": "2022-04-18T19:04:57Z",
+          "commentCount": 3,
+          "labels": [
+            "stale"
+          ]
+        },
+        {
+          "number": 3833,
+          "title": "Resolve triggering twice ",
+          "url": "https://github.com/angular-ui/ui-router/issues/3833",
+          "createdAt": "2021-08-15T06:41:27Z",
+          "updatedAt": "2022-04-18T19:04:56Z",
+          "commentCount": 1,
+          "labels": [
+            "stale"
+          ]
+        },
+        {
+          "number": 3836,
+          "title": "child states of lazy loaded future states get stuck in stateQueue",
+          "url": "https://github.com/angular-ui/ui-router/issues/3836",
+          "createdAt": "2021-08-26T16:05:06Z",
+          "updatedAt": "2022-04-18T19:04:54Z",
+          "commentCount": 1,
+          "labels": [
+            "stale"
+          ]
+        },
+        {
+          "number": 3845,
+          "title": "Access states' custom data-object in component",
+          "url": "https://github.com/angular-ui/ui-router/issues/3845",
+          "createdAt": "2022-03-22T13:25:30Z",
+          "updatedAt": "2022-03-22T13:25:30Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 3843,
+          "title": "I used transition.onStart() instead of stateChangeStart, but it shows .onStart is not a function.",
+          "url": "https://github.com/angular-ui/ui-router/issues/3843",
+          "createdAt": "2022-01-31T07:12:52Z",
+          "updatedAt": "2022-01-31T07:12:52Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 3842,
+          "title": "this.parent.parameters() is not a function while Upgrading angular-ui-router from 0.2.15 to 1.0.29",
+          "url": "https://github.com/angular-ui/ui-router/issues/3842",
+          "createdAt": "2021-12-31T08:03:10Z",
+          "updatedAt": "2021-12-31T08:03:10Z",
+          "commentCount": 0,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "repository": "ui-router/sample-app-angularjs",
+      "tracker": "https://github.com/ui-router/sample-app-angularjs/issues",
+      "suggestedPackageLabel": "pkg:angularjs",
+      "directTransferWithinOrganization": true,
+      "open": 3,
+      "updatedWithin12Months": 0,
+      "updatedWithin24Months": 0,
+      "issues": [
+        {
+          "number": 209,
+          "title": "Lazy load not visible in networking",
+          "url": "https://github.com/ui-router/sample-app-angularjs/issues/209",
+          "createdAt": "2020-01-29T10:31:57Z",
+          "updatedAt": "2020-01-29T10:31:57Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 133,
+          "title": "why import all module in bootstrap.js ?",
+          "url": "https://github.com/ui-router/sample-app-angularjs/issues/133",
+          "createdAt": "2018-12-07T15:11:46Z",
+          "updatedAt": "2018-12-07T15:11:46Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 69,
+          "title": "state navigation not happening",
+          "url": "https://github.com/ui-router/sample-app-angularjs/issues/69",
+          "createdAt": "2018-04-19T12:03:25Z",
+          "updatedAt": "2018-04-21T06:54:56Z",
+          "commentCount": 1,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "repository": "ui-router/angular",
+      "tracker": "https://github.com/ui-router/angular/issues",
+      "suggestedPackageLabel": "pkg:angular",
+      "directTransferWithinOrganization": true,
+      "open": 6,
+      "updatedWithin12Months": 3,
+      "updatedWithin24Months": 4,
+      "issues": [
+        {
+          "number": 1024,
+          "title": "Is anyone planning on supporting signals in router parameters?",
+          "url": "https://github.com/ui-router/angular/issues/1024",
+          "createdAt": "2026-01-19T10:58:06Z",
+          "updatedAt": "2026-03-28T17:40:45Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 1017,
+          "title": "v21 regression : component is loaded twice",
+          "url": "https://github.com/ui-router/angular/issues/1017",
+          "createdAt": "2026-01-06T16:16:26Z",
+          "updatedAt": "2026-01-14T18:27:10Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 1013,
+          "title": "UIRouterGlobals.transition type is incorrectly non-nullable",
+          "url": "https://github.com/ui-router/angular/issues/1013",
+          "createdAt": "2025-12-15T12:06:09Z",
+          "updatedAt": "2025-12-15T12:06:09Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 977,
+          "title": "MergeInjector breaks normal Angular DI priority",
+          "url": "https://github.com/ui-router/angular/issues/977",
+          "createdAt": "2023-01-19T17:59:03Z",
+          "updatedAt": "2024-12-31T14:53:02Z",
+          "commentCount": 4,
+          "labels": []
+        },
+        {
+          "number": 990,
+          "title": "Can't use extended StateDeclaration as a generic to StateObject",
+          "url": "https://github.com/ui-router/angular/issues/990",
+          "createdAt": "2024-05-28T03:46:22Z",
+          "updatedAt": "2024-05-28T03:46:56Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 988,
+          "title": "Incorrect Ui Routing on iOS 17 safari private browsing mode.",
+          "url": "https://github.com/ui-router/angular/issues/988",
+          "createdAt": "2024-02-05T21:39:56Z",
+          "updatedAt": "2024-02-05T21:39:56Z",
+          "commentCount": 0,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "repository": "ui-router/sample-app-angular",
+      "tracker": "https://github.com/ui-router/sample-app-angular/issues",
+      "suggestedPackageLabel": "pkg:angular",
+      "directTransferWithinOrganization": true,
+      "open": 7,
+      "updatedWithin12Months": 1,
+      "updatedWithin24Months": 1,
+      "issues": [
+        {
+          "number": 799,
+          "title": "Re-add check-peer-dependencies after uirouter/angular ng21 support",
+          "url": "https://github.com/ui-router/sample-app-angular/issues/799",
+          "createdAt": "2026-01-02T18:55:44Z",
+          "updatedAt": "2026-01-02T18:56:20Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 770,
+          "title": "feature request: update app with test specs",
+          "url": "https://github.com/ui-router/sample-app-angular/issues/770",
+          "createdAt": "2022-07-16T18:53:47Z",
+          "updatedAt": "2022-07-16T18:53:47Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 338,
+          "title": "Error installing Cypress",
+          "url": "https://github.com/ui-router/sample-app-angular/issues/338",
+          "createdAt": "2019-04-03T19:01:10Z",
+          "updatedAt": "2019-05-23T17:58:33Z",
+          "commentCount": 2,
+          "labels": []
+        },
+        {
+          "number": 337,
+          "title": "Errors running ng serve",
+          "url": "https://github.com/ui-router/sample-app-angular/issues/337",
+          "createdAt": "2019-04-03T18:58:08Z",
+          "updatedAt": "2019-04-03T18:58:08Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 332,
+          "title": "no tsconfig = errors running",
+          "url": "https://github.com/ui-router/sample-app-angular/issues/332",
+          "createdAt": "2019-03-11T15:22:37Z",
+          "updatedAt": "2019-03-11T15:22:37Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 57,
+          "title": "Sync Parent data and child data",
+          "url": "https://github.com/ui-router/sample-app-angular/issues/57",
+          "createdAt": "2018-03-26T18:02:43Z",
+          "updatedAt": "2018-03-26T18:02:43Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 56,
+          "title": "Add unit testers?",
+          "url": "https://github.com/ui-router/sample-app-angular/issues/56",
+          "createdAt": "2018-03-20T19:08:47Z",
+          "updatedAt": "2018-03-20T19:08:47Z",
+          "commentCount": 0,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "repository": "ui-router/angular-hybrid",
+      "tracker": "https://github.com/ui-router/angular-hybrid/issues",
+      "suggestedPackageLabel": "pkg:angular-hybrid",
+      "directTransferWithinOrganization": true,
+      "open": 4,
+      "updatedWithin12Months": 1,
+      "updatedWithin24Months": 1,
+      "issues": [
+        {
+          "number": 636,
+          "title": "Change Detection in Angular 22",
+          "url": "https://github.com/ui-router/angular-hybrid/issues/636",
+          "createdAt": "2026-10-31T02:37:47Z",
+          "updatedAt": "2026-10-31T02:37:47Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 599,
+          "title": "Problem on refresh page in an ng2 route.",
+          "url": "https://github.com/ui-router/angular-hybrid/issues/599",
+          "createdAt": "2024-11-08T21:46:13Z",
+          "updatedAt": "2024-11-08T21:46:13Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 590,
+          "title": "After update to v15.0.2 I get this error \"Cannot read properties of undefined (reading 'inherit')\"",
+          "url": "https://github.com/ui-router/angular-hybrid/issues/590",
+          "createdAt": "2023-07-11T14:25:53Z",
+          "updatedAt": "2023-07-11T14:25:53Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 587,
+          "title": "random error: Cannot find module '@uirouter/angularjs' or its corresponding type declarations.",
+          "url": "https://github.com/ui-router/angular-hybrid/issues/587",
+          "createdAt": "2023-04-13T20:42:24Z",
+          "updatedAt": "2023-04-13T21:32:04Z",
+          "commentCount": 3,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "repository": "ui-router/sample-app-angular-hybrid",
+      "tracker": "https://github.com/ui-router/sample-app-angular-hybrid/issues",
+      "suggestedPackageLabel": "pkg:angular-hybrid",
+      "directTransferWithinOrganization": true,
+      "open": 9,
+      "updatedWithin12Months": 0,
+      "updatedWithin24Months": 0,
+      "issues": [
+        {
+          "number": 828,
+          "title": "Reduce app size",
+          "url": "https://github.com/ui-router/sample-app-angular-hybrid/issues/828",
+          "createdAt": "2021-07-15T09:01:16Z",
+          "updatedAt": "2021-07-15T09:01:16Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 827,
+          "title": "Client side code caching",
+          "url": "https://github.com/ui-router/sample-app-angular-hybrid/issues/827",
+          "createdAt": "2021-07-15T09:00:49Z",
+          "updatedAt": "2021-07-15T09:00:49Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 754,
+          "title": "Custome-Webpack app is not working on IE11",
+          "url": "https://github.com/ui-router/sample-app-angular-hybrid/issues/754",
+          "createdAt": "2021-04-10T02:13:25Z",
+          "updatedAt": "2021-04-10T02:13:25Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 523,
+          "title": "Angular Hybrid App fails",
+          "url": "https://github.com/ui-router/sample-app-angular-hybrid/issues/523",
+          "createdAt": "2020-03-11T09:04:46Z",
+          "updatedAt": "2020-07-25T16:30:27Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 558,
+          "title": "Angular states not getting loaded into state registry with @uirouter/angular 6.0.2",
+          "url": "https://github.com/ui-router/sample-app-angular-hybrid/issues/558",
+          "createdAt": "2020-06-20T22:54:52Z",
+          "updatedAt": "2020-06-20T22:54:52Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 381,
+          "title": "App doesn't launch on IE10",
+          "url": "https://github.com/ui-router/sample-app-angular-hybrid/issues/381",
+          "createdAt": "2019-06-12T09:52:09Z",
+          "updatedAt": "2019-06-26T11:29:45Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 297,
+          "title": "Example not following the documentation",
+          "url": "https://github.com/ui-router/sample-app-angular-hybrid/issues/297",
+          "createdAt": "2018-10-09T17:04:17Z",
+          "updatedAt": "2019-02-07T17:50:50Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 309,
+          "title": "ngx-build-plus suggestion",
+          "url": "https://github.com/ui-router/sample-app-angular-hybrid/issues/309",
+          "createdAt": "2018-10-15T15:46:51Z",
+          "updatedAt": "2018-10-15T15:46:51Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 165,
+          "title": "Have a sample app with vanilla JS instead of typescript",
+          "url": "https://github.com/ui-router/sample-app-angular-hybrid/issues/165",
+          "createdAt": "2018-06-26T20:26:00Z",
+          "updatedAt": "2018-08-28T07:26:29Z",
+          "commentCount": 1,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "repository": "ui-router/react",
+      "tracker": "https://github.com/ui-router/react/issues",
+      "suggestedPackageLabel": "pkg:react",
+      "directTransferWithinOrganization": true,
+      "open": 6,
+      "updatedWithin12Months": 3,
+      "updatedWithin24Months": 3,
+      "issues": [
+        {
+          "number": 1270,
+          "title": "release a 1.0.9?",
+          "url": "https://github.com/ui-router/react/issues/1270",
+          "createdAt": "2026-08-25T22:33:46Z",
+          "updatedAt": "2026-10-21T11:50:02Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 1269,
+          "title": "[potential Security Alert] `dev` script changed in `ui-router-react@0.5.0`",
+          "url": "https://github.com/ui-router/react/issues/1269",
+          "createdAt": "2026-05-15T14:32:35Z",
+          "updatedAt": "2026-05-15T14:32:35Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 1239,
+          "title": "Lazy-load race condition leads to wrong component being rendered in UIView, requiring a full page reload",
+          "url": "https://github.com/ui-router/react/issues/1239",
+          "createdAt": "2026-01-08T17:06:04Z",
+          "updatedAt": "2026-01-08T17:09:06Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 1224,
+          "title": "useSref: \"target=\"_blank\" ignored when link contains child elements",
+          "url": "https://github.com/ui-router/react/issues/1224",
+          "createdAt": "2024-03-20T14:13:16Z",
+          "updatedAt": "2024-11-25T09:52:16Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 1223,
+          "title": "{location: 'replace'} doesn't work in stateService.go(stateName, params, {location: 'replace'})",
+          "url": "https://github.com/ui-router/react/issues/1223",
+          "createdAt": "2024-03-12T03:26:45Z",
+          "updatedAt": "2024-03-12T05:42:23Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 1222,
+          "title": "testing ui router with relative paths",
+          "url": "https://github.com/ui-router/react/issues/1222",
+          "createdAt": "2024-02-08T10:56:36Z",
+          "updatedAt": "2024-02-08T10:57:07Z",
+          "commentCount": 0,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "repository": "ui-router/sample-app-react",
+      "tracker": "https://github.com/ui-router/sample-app-react/issues",
+      "suggestedPackageLabel": "pkg:react",
+      "directTransferWithinOrganization": true,
+      "open": 0,
+      "updatedWithin12Months": 0,
+      "updatedWithin24Months": 0,
+      "issues": []
+    },
+    {
+      "repository": "ui-router/react-hybrid",
+      "tracker": "https://github.com/ui-router/react-hybrid/issues",
+      "suggestedPackageLabel": "pkg:react-hybrid",
+      "directTransferWithinOrganization": true,
+      "open": 13,
+      "updatedWithin12Months": 1,
+      "updatedWithin24Months": 1,
+      "issues": [
+        {
+          "number": 617,
+          "title": "decorateUIRouterViewConfigs decorator never gets invoked in Vite V7 production build",
+          "url": "https://github.com/ui-router/react-hybrid/issues/617",
+          "createdAt": "2026-09-01T12:23:08Z",
+          "updatedAt": "2026-09-01T12:50:57Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 575,
+          "title": "Going to react component throws \"Unknown provider: DirectiveProvider <- Directive\"",
+          "url": "https://github.com/ui-router/react-hybrid/issues/575",
+          "createdAt": "2022-02-11T21:07:49Z",
+          "updatedAt": "2022-10-02T14:20:34Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 573,
+          "title": "onEnter function arguments must be '$transition$' and '$state$' if used in state definition",
+          "url": "https://github.com/ui-router/react-hybrid/issues/573",
+          "createdAt": "2022-01-10T03:29:32Z",
+          "updatedAt": "2022-01-10T07:43:10Z",
+          "commentCount": 2,
+          "labels": []
+        },
+        {
+          "number": 244,
+          "title": "npm WARN @uirouter/react-hybrid@0.3.9 requires a peer of react@^15.0.0 but none is installed. You must install peer dependencies yourself.",
+          "url": "https://github.com/ui-router/react-hybrid/issues/244",
+          "createdAt": "2019-04-19T23:27:57Z",
+          "updatedAt": "2021-09-26T10:07:11Z",
+          "commentCount": 1,
+          "labels": []
+        },
+        {
+          "number": 48,
+          "title": "When creating a named child state via react / UIView, name property does not get passed down",
+          "url": "https://github.com/ui-router/react-hybrid/issues/48",
+          "createdAt": "2018-05-22T21:57:22Z",
+          "updatedAt": "2020-06-24T12:01:02Z",
+          "commentCount": 3,
+          "labels": []
+        },
+        {
+          "number": 374,
+          "title": "Error: Could not resolve '[object Object]' from state X",
+          "url": "https://github.com/ui-router/react-hybrid/issues/374",
+          "createdAt": "2020-01-17T23:16:30Z",
+          "updatedAt": "2020-04-20T01:49:32Z",
+          "commentCount": 3,
+          "labels": []
+        },
+        {
+          "number": 382,
+          "title": "Integrating 3 frameworks",
+          "url": "https://github.com/ui-router/react-hybrid/issues/382",
+          "createdAt": "2020-02-06T17:08:02Z",
+          "updatedAt": "2020-02-06T17:08:02Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 3,
+          "title": "Redux support?",
+          "url": "https://github.com/ui-router/react-hybrid/issues/3",
+          "createdAt": "2017-09-20T09:26:25Z",
+          "updatedAt": "2019-10-18T18:58:12Z",
+          "commentCount": 8,
+          "labels": []
+        },
+        {
+          "number": 4,
+          "title": "@uirouter/react and @uirouter/angularjs should be peerDependencies",
+          "url": "https://github.com/ui-router/react-hybrid/issues/4",
+          "createdAt": "2017-09-30T19:47:25Z",
+          "updatedAt": "2019-04-17T20:35:26Z",
+          "commentCount": 2,
+          "labels": []
+        },
+        {
+          "number": 158,
+          "title": "ui-view with default content gets wiped out",
+          "url": "https://github.com/ui-router/react-hybrid/issues/158",
+          "createdAt": "2018-11-29T20:46:15Z",
+          "updatedAt": "2018-11-29T20:46:15Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 37,
+          "title": "UIView unable to render with custom parameters",
+          "url": "https://github.com/ui-router/react-hybrid/issues/37",
+          "createdAt": "2018-05-11T10:40:20Z",
+          "updatedAt": "2018-09-22T03:02:45Z",
+          "commentCount": 3,
+          "labels": []
+        },
+        {
+          "number": 49,
+          "title": "Add 0.2.0 example / improve docs",
+          "url": "https://github.com/ui-router/react-hybrid/issues/49",
+          "createdAt": "2018-05-23T11:23:40Z",
+          "updatedAt": "2018-05-23T11:23:40Z",
+          "commentCount": 0,
+          "labels": []
+        },
+        {
+          "number": 36,
+          "title": "UIRouter, <View> errors when setting up react-hybrid",
+          "url": "https://github.com/ui-router/react-hybrid/issues/36",
+          "createdAt": "2018-05-08T23:10:49Z",
+          "updatedAt": "2018-05-16T15:28:10Z",
+          "commentCount": 2,
+          "labels": []
+        }
+      ]
+    },
+    {
+      "repository": "ui-router/publish-scripts",
+      "tracker": "https://github.com/ui-router/publish-scripts/issues",
+      "suggestedPackageLabel": "pkg:publish-scripts",
+      "directTransferWithinOrganization": true,
+      "open": 1,
+      "updatedWithin12Months": 1,
+      "updatedWithin24Months": 1,
+      "issues": [
+        {
+          "number": 168,
+          "title": "bug(test-downstream-projects): shelljs prevents running on local machine",
+          "url": "https://github.com/ui-router/publish-scripts/issues/168",
+          "createdAt": "2026-03-15T18:42:27Z",
+          "updatedAt": "2026-03-15T18:42:27Z",
+          "commentCount": 0,
+          "labels": []
+        }
+      ]
+    }
+  ]
+}

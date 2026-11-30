@@ -353,10 +353,10 @@ release/history preservation check, and its redirect wording.  Apply those
 sixteen changes one by one under explicit maintainer approval; never delete
 history or rely on an organization-wide blanket switch.
 
-After package issue routing goes live, review the old trackers with their
-maintainers and migrate non-stale issues into the monorepo. Apply the
-affected package labels and preserve a link between each original and its
-destination. Agree on what counts as stale during that follow-on phase.
+The [issue migration plan](ISSUE_MIGRATION_PLAN.md) tracks each legacy issue
+through transfer or closure. Move actionable reports and those needing
+verification, apply the affected package labels, and link each original to its
+outcome. Review closure candidates against the evidence in their discussions.
 
 ## Immediate implementation order
 

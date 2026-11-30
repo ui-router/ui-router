@@ -4,6 +4,7 @@
       "id": "core",
       "manifest": "core/package.json",
       "package": "@uirouter/core",
+      "issueOption": "Core: Router engine",
       "kind": "library",
       "build": {
         "cleanPaths": [
@@ -61,6 +62,7 @@
       "id": "angular",
       "manifest": "frameworks/angular/uirouter-angular/package.json",
       "package": "@uirouter/angular",
+      "issueOption": "Framework: Angular",
       "kind": "angular-library",
       "build": {
         "cleanPaths": [
@@ -105,6 +107,7 @@
       "id": "angular-hybrid",
       "manifest": "frameworks/angular-hybrid/uirouter-angular-hybrid/package.json",
       "package": "@uirouter/angular-hybrid",
+      "issueOption": "Hybrid: AngularJS + Angular",
       "kind": "angular-library",
       "build": {
         "cleanPaths": [
@@ -149,6 +152,7 @@
       "id": "angularjs",
       "manifest": "frameworks/angularjs/uirouter-angularjs/package.json",
       "package": "@uirouter/angularjs",
+      "issueOption": "Framework: AngularJS",
       "kind": "library",
       "build": {
         "cleanPaths": [
@@ -206,6 +210,7 @@
       "id": "react",
       "manifest": "frameworks/react/uirouter-react/package.json",
       "package": "@uirouter/react",
+      "issueOption": "Framework: React",
       "kind": "library",
       "build": {
         "cleanPaths": [
@@ -264,6 +269,7 @@
       "id": "react-hybrid",
       "manifest": "frameworks/react-hybrid/uirouter-react-hybrid/package.json",
       "package": "@uirouter/react-hybrid",
+      "issueOption": "Hybrid: AngularJS + React",
       "kind": "library",
       "build": {
         "cleanPaths": [
@@ -343,6 +349,7 @@
       "id": "dsr",
       "manifest": "plugins/dsr/package.json",
       "package": "@uirouter/dsr",
+      "issueOption": "Plugin: Deep State Redirect (DSR)",
       "kind": "library",
       "build": {
         "cleanPaths": [
@@ -392,6 +399,7 @@
       "id": "redux",
       "manifest": "plugins/redux/package.json",
       "package": "@uirouter/redux",
+      "issueOption": "Plugin: Redux",
       "kind": "library",
       "build": {
         "cleanPaths": [
@@ -469,6 +477,7 @@
       "id": "rx",
       "manifest": "plugins/rx/package.json",
       "package": "@uirouter/rx",
+      "issueOption": "Plugin: Rx",
       "kind": "library",
       "build": {
         "cleanPaths": [
@@ -525,6 +534,7 @@
       "id": "sticky-states",
       "manifest": "plugins/sticky-states/package.json",
       "package": "@uirouter/sticky-states",
+      "issueOption": "Plugin: Sticky States",
       "kind": "library",
       "build": {
         "cleanPaths": [
@@ -581,6 +591,7 @@
       "id": "visualizer",
       "manifest": "plugins/visualizer/package.json",
       "package": "@uirouter/visualizer",
+      "issueOption": "Plugin: Visualizer",
       "kind": "library",
       "build": {
         "cleanPaths": [
@@ -635,6 +646,7 @@
       "id": "publish-scripts",
       "manifest": "tools/publish-scripts/package.json",
       "package": "@uirouter/publish-scripts",
+      "issueOption": "Tooling: Publish Scripts",
       "kind": "cli",
       "build": null,
       "pack": {

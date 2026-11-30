@@ -9,18 +9,18 @@ body:
       description: Choose a package, then reopen the dropdown to add another. Your previous selections stay checked.
       multiple: true
       options:
-        - "@uirouter/core"
-        - "@uirouter/angular"
-        - "@uirouter/angular-hybrid"
-        - "@uirouter/angularjs"
-        - "@uirouter/react"
-        - "@uirouter/react-hybrid"
-        - "@uirouter/dsr"
-        - "@uirouter/redux"
-        - "@uirouter/rx"
-        - "@uirouter/sticky-states"
-        - "@uirouter/visualizer"
-        - "@uirouter/publish-scripts"
+        - "Core: Router engine"
+        - "Framework: Angular"
+        - "Framework: AngularJS"
+        - "Framework: React"
+        - "Hybrid: AngularJS + Angular"
+        - "Hybrid: AngularJS + React"
+        - "Plugin: Deep State Redirect (DSR)"
+        - "Plugin: Redux"
+        - "Plugin: Rx"
+        - "Plugin: Sticky States"
+        - "Plugin: Visualizer"
+        - "Tooling: Publish Scripts"
         - Unsure
     validations:
       required: true

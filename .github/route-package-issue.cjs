@@ -1,6 +1,11 @@
 const { packages } = require('../tools/packages.json');
 
-const labelsByPackage = new Map(packages.map(pkg => [pkg.package, `pkg:${pkg.id}`]));
+const labelsByPackage = new Map();
+for (const pkg of packages) {
+  const label = `pkg:${pkg.id}`;
+  labelsByPackage.set(pkg.issueOption, label);
+  labelsByPackage.set(pkg.package, label); // Also accept submissions from the original forms.
+}
 const packageLabels = new Set(labelsByPackage.values());
 const needsPackage = 'needs-package';
 

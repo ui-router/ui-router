@@ -27,19 +27,22 @@ test('both forms offer every registered package and Unsure under the routing hea
     assert.match(dropdown, /multiple: true\n/);
     assert.match(dropdown, /required: true/);
     const choices = [...dropdown.matchAll(/^        - "?([^"\n]+)"?$/gm)].map(match => match[1]);
-    assert.deepEqual(choices.sort(), [...packages.map(pkg => pkg.package), 'Unsure'].sort());
+    assert.deepEqual(choices.sort(), [...packages.map(pkg => pkg.issueOption), 'Unsure'].sort());
   }
 });
 
 test('routes every package individually and preserves the issue kind', async () => {
   for (const pkg of packages) {
-    assert.deepEqual(await routedLabels(issueBody(pkg.package), ['bug', 'needs-package']), ['bug', `pkg:${pkg.id}`]);
+    for (const choice of [pkg.issueOption, pkg.package]) {
+      assert.deepEqual(await routedLabels(issueBody(choice), ['bug', 'needs-package']), ['bug', `pkg:${pkg.id}`]);
+    }
   }
 });
 
 test('routes multiple selections and ignores other fields', async () => {
-  const body = issueBody('@uirouter/react, @uirouter/core').replaceAll('\n', '\r\n');
-  assert.deepEqual(await routedLabels(body, ['enhancement', 'needs-package']), ['enhancement', 'pkg:core', 'pkg:react']);
+  const body = issueBody('Hybrid: AngularJS + React, Plugin: Sticky States').replaceAll('\n', '\r\n');
+  assert.deepEqual(await routedLabels(body, ['enhancement', 'needs-package']), ['enhancement', 'pkg:react-hybrid', 'pkg:sticky-states']);
+  assert.deepEqual(await routedLabels(issueBody('Hybrid: AngularJS + Angular'), []), ['pkg:angular-hybrid']);
 });
 
 test('unsure, blank, and unrecognized submissions stay in triage', async () => {

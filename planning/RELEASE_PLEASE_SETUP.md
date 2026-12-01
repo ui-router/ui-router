@@ -83,6 +83,41 @@ The read-only GitHub-backed full-history preview hit a gateway timeout; hosted
 generation and actual App authentication still need validation while publishing
 remains disabled. None of these checks enabled the bot or created release PRs.
 
+### Packages moved during the history import
+
+The proposal runner translates changed files under each package's
+`historicalDirectory` in `tools/packages.json` to its current manifest
+directory before Release Please splits commits by path and applies tag
+boundaries. Keep the inventory in sync when moving a package. Mappings match
+complete directory prefixes, so sibling integrations and examples keep their
+own paths. GitHub file reads and changelog commit links still use the real
+repository paths and SHAs.
+
+The audit at main `676f8d284` checked each manifest version at its own
+reachable tag, then compared release signals since that tag across both
+directories with the pinned generator's proposals. The regression test
+replays the same Git history before and after path translation.
+
+| Component | Baseline tag | Historical directory | Proposed release |
+| --- | --- | --- | --- |
+| core | core@6.1.2 | unchanged | none |
+| angular | angular@22.0.0 | framework/angular/router | none |
+| angular-hybrid | angular-hybrid@22.0.0 | framework/angular-hybrid/router | none |
+| angularjs | angularjs@1.1.2 | framework/angularjs/router | none |
+| react | react@1.0.8 | framework/react/router | 2.0.0 |
+| react-hybrid | react-hybrid@3.0.0 | framework/react-hybrid/router | 3.0.1 |
+| dsr | dsr@1.2.0 | unchanged | none |
+| redux | redux@1.0.0 | unchanged | none |
+| rx | rx@1.0.0 | unchanged | none |
+| sticky-states | sticky-states@1.5.1 | unchanged | none |
+| visualizer | visualizer@7.2.1 | unchanged | none |
+
+React's original [breaking commit](https://github.com/ui-router/ui-router/commit/9d3c38b7c0aa7c1eb0a65c6a5f5e5e2106eedd53)
+predates the move and follows the published 1.0.8 tag. It supplies the React
+2.0.0 bump. The dependency fix `c4e637996` applies to both React packages.
+The React Hybrid 3.0.0 tag already covers its upstream React 16 retirement.
+Publish Scripts is outside the managed release inventory.
+
 ### Imported empty commits and package attribution
 
 The first hosted run on November 24 succeeded in 28 minutes and opened twelve

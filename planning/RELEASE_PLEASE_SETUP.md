@@ -259,9 +259,12 @@ SHA and SHA-512 digest in the run summary. The stage job has read-only access.
    permission. The publish job requests an OIDC token on a GitHub-hosted runner.
 3. For the agreed first live release, set repository variable
    `STABLE_NPM_PUBLISH_ENABLED=true`. The existing `RELEASE_PLEASE_ENABLED`
-   switch also needs to be true for automatic releases. Merge one reviewed
-   draft, starting with React. Verify the GitHub tag/release, npm version,
-   integrity and provenance before reviewing and merging React Hybrid.
+   switch also needs to be true for automatic releases. The first standalone
+   React release drops React 16 and requires a major bump from 1.0.8.
+   Review its regenerated 2.0.0 proposal and verify each release's tag,
+   npm version, integrity and provenance before merging the next draft.
+   Review the React Hybrid dependency range separately. Its proposed
+   `^1.0.8` range selects the 1.x adapter.
 4. Let Release Please refresh the second draft from current main. Both
    packages touch independent workspace entries in the root lock, but their
    release-manifest lines are adjacent. Review the refreshed four-file diff.
@@ -276,7 +279,7 @@ GitHub tag by itself does not confirm npm publication.
 
 If a build or upload fails after tagging, dispatch this same workflow on
 `main` with `retry_tag` set to the existing release, for example
-`react@1.0.9`. The job checks the GitHub release and tag target, rebuilds
+`react@2.0.0` after that release has been tagged. The job checks the GitHub release and tag target, rebuilds
 that SHA, and compares any existing npm version's integrity. A matching
 publication is a successful no-op; different bytes fail review. Inspect
 `latest` and the provenance on npm when verifying the first live release.

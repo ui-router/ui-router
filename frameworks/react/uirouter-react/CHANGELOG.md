@@ -1,3 +1,5 @@
+# Changelog
+
 ## 1.0.8 (2025-12-31)
 [Compare `@uirouter/react` versions 1.0.7 and 1.0.8](https://github.com/ui-router/react/compare/1.0.7...1.0.8)
 

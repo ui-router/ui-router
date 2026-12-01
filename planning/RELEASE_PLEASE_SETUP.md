@@ -238,20 +238,50 @@ regeneration. The Angular Hybrid example's remaining exact Rx pin was changed to
 `^1.0.0` so an Rx patch does not change dependency resolution. Separate React and
 Angular proposals also kept their lock updates independent.
 
-## What remains before publishing
+## Stable publication for React and React Hybrid
 
-The npm publisher and optional previews come in the next change. npm trust is
-configured separately for each package when we are ready to test a real publish.
-The first live publication still needs explicit approval.
+The initial stable publisher handles `@uirouter/react` and `@uirouter/react-hybrid`.
+Their release PRs can be rehearsed before either is merged. Dispatch
+`release-please.yml` on the workflow branch with a `rehearse_pr` number.
+The rehearsal checks the same-repository bot PR, its pending label and exact
+head, builds the packed workspaces, runs the consumer tests, and runs
+`npm publish --dry-run` for just the selected tarball. It records the source
+SHA and SHA-512 digest in the run summary. The stage job has read-only access.
 
-At setup inspection, the repository's UIRouter ruleset was disabled and main had
-no classic branch protection. Before live publishing, agree on and enable the
-intended maintainer/CI merge rules; this change does not modify them.
+### First activation
 
-Local checks cover the package configuration, built-in JSON lock updates compared
-with npm regeneration, action syntax, and read-only RP proposals from actual
-GitHub history. Creating app-authored PRs and confirming their CI requires the app
-setup above and remains to be tested.
+1. Merge the reviewed publisher workflow into `main`. Create the GitHub
+   environment `npm-production` and restrict its deployment branches to
+   `main`. Existing branch-dispatch proposal tests run outside this environment.
+2. In each of the two npm packages, configure trusted publishing for GitHub
+   Actions, organization `ui-router`, repository `ui-router`, workflow
+   `release-please.yml`, environment `npm-production`, with direct publish
+   permission. The publish job requests an OIDC token on a GitHub-hosted runner.
+3. For the agreed first live release, set repository variable
+   `STABLE_NPM_PUBLISH_ENABLED=true`. The existing `RELEASE_PLEASE_ENABLED`
+   switch also needs to be true for automatic releases. Merge one reviewed
+   draft, starting with React. Verify the GitHub tag/release, npm version,
+   integrity and provenance before reviewing and merging React Hybrid.
+4. Let Release Please refresh the second draft from current main. Both
+   packages touch independent workspace entries in the root lock, but their
+   release-manifest lines are adjacent. Review the refreshed four-file diff.
+
+On an enabled main push, the pinned Release Please library creates GitHub
+releases from merged, pending release PRs for the two configured paths.
+It hands the released tag and SHA to the build. Before a live publication,
+the workflow verifies tag ancestry, package and lock versions, published
+internal dependency minimums and the selected tarball. The publish job gets
+the tested artifact from that run and checks its digest again. A successful
+GitHub tag by itself does not confirm npm publication.
+
+If a build or upload fails after tagging, dispatch this same workflow on
+`main` with `retry_tag` set to the existing release, for example
+`react@1.0.9`. The job checks the GitHub release and tag target, rebuilds
+that SHA, and compares any existing npm version's integrity. A matching
+publication is a successful no-op; different bytes fail review. Inspect
+`latest` and the provenance on npm when verifying the first live release.
+The remaining packages, AngularJS dual publication and public previews are
+outside this first rollout.
 
 References: [Release Please action](https://github.com/googleapis/release-please-action),
 [GitHub App tokens](https://github.com/actions/create-github-app-token),

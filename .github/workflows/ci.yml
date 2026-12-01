@@ -42,7 +42,7 @@ jobs:
       - name: Check Release Please history attribution
         run: |
           npm ci --prefix .github/release-please --ignore-scripts --no-audit --no-fund
-          NODE_PATH="$GITHUB_WORKSPACE/.github/release-please/node_modules" node --test tools/test-release-please-history.mjs tools/test-release-please-http.mjs
+          NODE_PATH="$GITHUB_WORKSPACE/.github/release-please/node_modules" node --test tools/test-release-please-history.mjs tools/test-release-please-http.mjs tools/test-stable-publisher.mjs
   packages:
     runs-on: ubuntu-24.04
     container: mcr.microsoft.com/playwright@sha256:c091b21d9fae78c76e85cd4356431e9b018402f172a214fc7d7a5e9a7e29d8ac

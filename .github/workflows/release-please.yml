@@ -1,18 +1,28 @@
-name: Release proposals
+name: UI-Router releases
 on:
   push:
     branches: [main]
   workflow_dispatch:
+    inputs:
+      rehearse_pr:
+        description: "Dry-run a managed React or React Hybrid release PR by number"
+        type: string
+      retry_tag:
+        description: "Resume a stable publication from an existing GitHub release on main"
+        type: string
 permissions:
   contents: read
 concurrency:
-  group: release-please-main
+  group: ${{ inputs.rehearse_pr && format('release-rehearsal-{0}', github.run_id) || 'release-please-main' }}
   cancel-in-progress: false
 jobs:
   release-prs:
+    needs: select-stable
     # Maintainers can test this workflow from a branch by manually dispatching it.
     # Automatic runs remain main-only; all runs respect the enable switch.
-    if: vars.RELEASE_PLEASE_ENABLED == 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/')))
+    if: >-
+      !cancelled() && (needs.select-stable.result == 'success' || needs.select-stable.result == 'skipped') &&
+      !inputs.rehearse_pr && !inputs.retry_tag && vars.RELEASE_PLEASE_ENABLED == 'true' && (github.ref == 'refs/heads/main' || (github.event_name == 'workflow_dispatch' && startsWith(github.ref, 'refs/heads/')))
     runs-on: ubuntu-24.04
     timeout-minutes: 55
     steps:
@@ -38,3 +48,138 @@ jobs:
       - run: node .github/release-please/run.mjs
         env:
           RELEASE_PLEASE_TOKEN: ${{ steps.app.outputs.token }}
+
+  select-stable:
+    if: >-
+      github.repository == 'ui-router/ui-router' &&
+      (inputs.rehearse_pr || (github.ref == 'refs/heads/main' && vars.STABLE_NPM_PUBLISH_ENABLED == 'true' &&
+      (inputs.retry_tag || (github.event_name == 'push' && vars.RELEASE_PLEASE_ENABLED == 'true'))))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      targets: ${{ steps.select.outputs.targets }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+      - if: github.event_name == 'push'
+        run: npm ci --prefix .github/release-please --ignore-scripts --no-audit --no-fund
+      - if: github.event_name == 'push'
+        uses: actions/create-github-app-token@fee1f7d63c2ff003460e3d139729b119787bc349
+        id: app
+        with:
+          app-id: ${{ vars.RELEASE_PLEASE_APP_ID }}
+          private-key: ${{ secrets.RELEASE_PLEASE_APP_PRIVATE_KEY }}
+          owner: ui-router
+          repositories: ui-router
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: write
+      - id: select
+        run: node .github/release-please/select-stable.mjs
+        env:
+          REHEARSE_PR: ${{ inputs.rehearse_pr }}
+          RETRY_TAG: ${{ inputs.retry_tag }}
+          LIVE_ENABLED: ${{ vars.STABLE_NPM_PUBLISH_ENABLED }}
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_PLEASE_TOKEN: ${{ steps.app.outputs.token }}
+
+  stage-stable:
+    needs: select-stable
+    if: needs.select-stable.outputs.targets != '[]' && needs.select-stable.outputs.targets != ''
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    container: mcr.microsoft.com/playwright@sha256:c091b21d9fae78c76e85cd4356431e9b018402f172a214fc7d7a5e9a7e29d8ac
+    strategy:
+      fail-fast: false
+      matrix:
+        release: ${{ fromJSON(needs.select-stable.outputs.targets) }}
+    env:
+      CI: '1'
+      HUSKY: '0'
+      RELEASE_TAG: ${{ matrix.release.tag }}
+      SOURCE_SHA: ${{ matrix.release.sha }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: automation
+          persist-credentials: false
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          path: source
+          ref: ${{ matrix.release.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify source commit and stable release tag
+        working-directory: source
+        env:
+          REHEARSE_PR: ${{ inputs.rehearse_pr }}
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/source"
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          if [ -z "$REHEARSE_PR" ]; then
+            test "$(git rev-parse "refs/tags/$RELEASE_TAG^{commit}")" = "$SOURCE_SHA"
+            git merge-base --is-ancestor "$SOURCE_SHA" refs/remotes/origin/main
+          fi
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+      - run: npm install --global npm@11.17.0 --ignore-scripts --no-audit --no-fund
+      - working-directory: source
+        run: |
+          npm ci --ignore-scripts --no-audit --no-fund
+          npm run pack -- --cache=local:
+          npm run test:packages
+      - name: Verify selected tarball and rehearse npm publication
+        working-directory: source
+        run: ARTIFACT_DIR="$RUNNER_TEMP/stable" node ../automation/.github/release-please/publish-stable.mjs stage
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: stable-${{ matrix.release.tag }}-${{ matrix.release.sha }}
+          path: ${{ runner.temp }}/stable/
+          if-no-files-found: error
+          overwrite: true
+
+  publish-stable:
+    needs: [select-stable, stage-stable]
+    if: >-
+      github.repository == 'ui-router/ui-router' && github.ref == 'refs/heads/main' &&
+      !inputs.rehearse_pr && vars.STABLE_NPM_PUBLISH_ENABLED == 'true' &&
+      (github.event_name == 'push' || inputs.retry_tag)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: npm-production
+    permissions:
+      contents: read
+      id-token: write
+    strategy:
+      max-parallel: 1
+      fail-fast: false
+      matrix:
+        release: ${{ fromJSON(needs.select-stable.outputs.targets) }}
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: '24.19.0'
+      - run: npm install --global npm@11.17.0 --ignore-scripts --no-audit --no-fund
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093
+        with:
+          name: stable-${{ matrix.release.tag }}-${{ matrix.release.sha }}
+          path: ${{ runner.temp }}/stable
+      - name: Publish verified tarball to npm using trusted publishing
+        run: node .github/release-please/publish-stable.mjs publish
+        env:
+          LIVE_ENABLED: ${{ vars.STABLE_NPM_PUBLISH_ENABLED }}
+          ARTIFACT_DIR: ${{ runner.temp }}/stable
+          RELEASE_TAG: ${{ matrix.release.tag }}
+          SOURCE_SHA: ${{ matrix.release.sha }}

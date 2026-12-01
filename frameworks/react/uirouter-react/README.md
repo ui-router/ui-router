@@ -26,6 +26,12 @@ UI-Router applications are modeled as a hierarchical tree of states. UI-Router p
 * [Changelog](/CHANGELOG.md)
 * [Upgrading from `0.3.x` to `0.4.x`](/docs/upgrading-from-0.3.x-to-0.4.x.md)
 
+## React compatibility
+
+`@uirouter/react` 2.x supports React 17, 18 and 19. Applications on React 16.8
+through 16.14 can use `@uirouter/react@1.0.8`. Upgrade React and React DOM
+before upgrading the router to 2.x.
+
 ## Getting started
 
 The UI-Router package is distributed using [npm](https://www.npmjs.com/), the node package manager.

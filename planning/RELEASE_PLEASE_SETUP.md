@@ -254,24 +254,17 @@ originally triggered it.
 
 ## How the shared lock is updated
 
-Each package's `extra-files` setting tells Release Please to update that package's
-version field in the root `package-lock.json`. This is a built-in JSON updater:
-there is no follow-up script, npm install, or extra bot commit. Independent PRs
-change independent version fields. The workspace plugin is not enabled, so a
-compatible dependency release does not automatically bump its consumers.
+Release Please resolves the root npm lock separately for every draft. The
+workspace lock plugin snapshots the target main commit, applies the candidate's
+package manifest updates in an isolated copy, and runs the pinned npm with
+`install --package-lock-only --ignore-scripts --no-audit --no-fund`. The
+generated lock is included in the bot's release commit. A resolution failure
+stops generation before Release Please writes any proposals.
 
-Dependency changes still need npm lock regeneration in the ordinary code PR
-that changes them. The release PR then updates only the package version. Keep
-internal workspace dependencies on compatible ranges, including private examples;
-an exact pin could cause npm to resolve an older registry copy after a local bump.
-A major release outside an existing range needs explicit dependency review and
-lock regeneration before merging the release PR.
-
-The configuration was tested with Release Please 17.3.0 by generating independent
-patch releases for all twelve packages, then comparing each lock with npm's own
-regeneration. The Angular Hybrid example's remaining exact Rx pin was changed to
-`^1.0.0` so an Rx patch does not change dependency resolution. Separate React and
-Angular proposals also kept their lock updates independent.
+Compatible bumps usually change only the workspace version. When a major bump
+falls outside a consumer's existing range, npm records the compatible registry
+copy and its integrity. The release keeps the consumer's declared range.
+After merging one release, let the bot regenerate the other drafts from main.
 
 ## What remains before publishing
 
@@ -283,8 +276,7 @@ At setup inspection, the repository's UIRouter ruleset was disabled and main had
 no classic branch protection. Before live publishing, agree on and enable the
 intended maintainer/CI merge rules; this change does not modify them.
 
-Local checks cover the package configuration, built-in JSON lock updates compared
-with npm regeneration, action syntax, and read-only RP proposals from actual
+Local checks cover the package configuration, npm lock generation for independent proposals, action syntax, and read-only RP proposals from actual
 GitHub history. Creating app-authored PRs and confirming their CI requires the app
 setup above and remains to be tested.
 

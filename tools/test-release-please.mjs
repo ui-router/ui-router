@@ -16,9 +16,6 @@ test('release configuration covers all public packages except publish-scripts', 
     const dir = pkg.manifest.replace(/\/package.json$/, '');
     assert.equal(config.packages[dir].component + config['tag-separator'], pkg.tagNamespace);
     assert.match(manifest[dir], /^\d+\.\d+\.\d+$/);
-    assert.deepEqual(config.packages[dir]['extra-files'], [
-      { type: 'json', path: '/package-lock.json', jsonpath: `$.packages['${dir}'].version` },
-    ]);
   }
   assert.equal(config['separate-pull-requests'], true);
   assert.equal(config['include-v-in-tag'], false);

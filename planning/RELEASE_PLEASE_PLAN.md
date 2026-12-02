@@ -108,12 +108,10 @@ Before activation, inspect main-branch protection/rulesets and who can modify th
 
 The Node strategy normally updates package-local lockfiles. Our public workspaces share a root `package-lock.json`; do not assume native manifest mode updates it correctly. In a disposable checkout, generate separate React and Angular release proposals and check their diffs and clean installs.
 
-Use RP's built-in `extra-files` JSON updater to change only the selected package's
-version entry in the root lock. This replaces the initially proposed custom
-lock-refresh step. Compatible patch bumps for all twelve packages were checked
-against npm regeneration after loosening the private Angular Hybrid example's Rx
-pin. Dependency changes still regenerate the lock in their ordinary code PR;
-major releases outside existing ranges need explicit dependency/lock review.
+Resolve each draft's shared lock with the pinned npm after applying the proposed
+package manifests to a clean copy of main. A version-field-only update misses
+registry copies when a release moves outside a dependent workspace's range.
+See [the lock generation procedure](RELEASE_PLEASE_SETUP.md#how-the-shared-lock-is-updated).
 Keep the workspace plugin disabled to avoid automatic dependent bumps.
 
 Confirm that merging one release PR causes the other to refresh cleanly, including the shared Release Please manifest and root lock. Unexpected dependency graph drift must be reviewed before merging.

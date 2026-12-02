@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
+import { WorkspaceLock } from '../.github/release-please/workspace-lock.mjs';
 import { withPackageHistory } from '../.github/release-please/package-history.mjs';
 import { ExcludeHousekeeping } from '../.github/release-please/excluded-commits.mjs';
 import exclusions from '../.github/release-please/excluded-commits.json' with { type: 'json' };
@@ -199,4 +200,24 @@ test('replaying all managed packages on pre-#67 main recovers the original React
   assert.match(notes, /9d3c38b7c0aa7c1eb0a65c6a5f5e5e2106eedd53/);
   assert.match(notes, /Drop support for React 16/);
   assert.ok(after.every(c => c.draft));
+
+  // Exercise the actual Node-strategy manifest updaters and npm's resolver.
+  // This snapshot still has the old extra-files rule used by branch previews.
+  const plugin = new WorkspaceLock({ getBranchSha: async () => base }, 'main', config.packages);
+  await plugin.run(after.map(pullRequest => ({ path: pullRequest.path, pullRequest })));
+  const baseLock = git('show', base + ':package-lock.json');
+  const locks = Object.fromEntries(after.map(candidate => {
+    const updates = candidate.updates.filter(update => update.path === 'package-lock.json');
+    assert.equal(updates.length, 1);
+    assert.throws(() => updates[0].updater.updateContent('changed upstream'), /Base package-lock.json changed/);
+    return [candidate.path, JSON.parse(updates[0].updater.updateContent(baseLock))];
+  }));
+  assert.equal(locks[react].packages[react].version, '2.0.0');
+  assert.equal(locks[react].packages[hybrid].version, '3.0.0');
+  const registryCopy = locks[react].packages[hybrid + '/node_modules/@uirouter/react'];
+  assert.match(registryCopy.version, /^1\./);
+  assert.ok(registryCopy.integrity);
+  const expectedHybrid = JSON.parse(baseLock);
+  expectedHybrid.packages[hybrid].version = '3.0.1';
+  assert.deepEqual(locks[hybrid], expectedHybrid);
 });

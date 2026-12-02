@@ -3,6 +3,7 @@ import { pathToFileURL } from 'node:url';
 import { withPackageHistory } from './package-history.mjs';
 import { createRetryFetch } from './retry-fetch.mjs';
 import { ExcludeHousekeeping } from './excluded-commits.mjs';
+import { WorkspaceLock } from './workspace-lock.mjs';
 
 export async function createDraftProposals(github, Manifest) {
   const manifest = await Manifest.fromManifest(withPackageHistory(github), 'main', 'release-please-config.json', '.release-please-manifest.json');
@@ -10,6 +11,7 @@ export async function createDraftProposals(github, Manifest) {
     throw new Error('Release proposal setup requires separate draft PRs for every package');
   }
   manifest.plugins.unshift(new ExcludeHousekeeping(github, 'main', manifest.repositoryConfig));
+  manifest.plugins.push(new WorkspaceLock(github, 'main', manifest.repositoryConfig));
   // This entry point intentionally calls only the proposal API, never createReleases().
   return manifest.createPullRequests();
 }

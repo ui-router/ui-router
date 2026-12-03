@@ -24,6 +24,24 @@ Changelog for `@uirouter/core`:
 * **stateService:** make sure `$state.href` (and by extension `uiSref`) handle `inherit: false` ([#834](https://github.com/ui-router/core/issues/834)) ([12cd951](https://github.com/ui-router/core/commit/12cd951)), closes [/github.com/ui-router/core/pull/834#issuecomment-1379019917](https://github.com//github.com/ui-router/core/pull/834/issues/issuecomment-1379019917) [/github.com/ui-router/core/pull/834#issuecomment-1379195131](https://github.com//github.com/ui-router/core/pull/834/issues/issuecomment-1379195131)
 * **urlMatcher:** Fix potential ReDoS, thanks to www.HeroDevs.com ([0c00a12](https://github.com/ui-router/core/commit/0c00a12))
 
+## [2.0.0](https://github.com/ui-router/ui-router/compare/react@1.0.8...react@2.0.0) (2026-12-03)
+
+
+### ⚠ BREAKING CHANGES
+
+* **react:** @uirouter/react requires React 17, 18 or 19. React 16.8–16.14 applications can stay on @uirouter/react@1.0.8.
+* Drop support for React 16
+
+### Features
+
+* add support for React 17, 18, and 19 ([9d3c38b](https://github.com/ui-router/ui-router/commit/9d3c38b7c0aa7c1eb0a65c6a5f5e5e2106eedd53))
+* **react:** drop support for React 16 ([#67](https://github.com/ui-router/ui-router/issues/67)) ([48f2403](https://github.com/ui-router/ui-router/commit/48f2403e0431ad79452cb98b694608e8be725f56))
+
+
+### Bug Fixes
+
+* allow compatible UI-Router dependency updates ([c4e6379](https://github.com/ui-router/ui-router/commit/c4e63799669e72efff23cbe26727afa2bda8cd5d))
+
 ## 1.0.7 (2021-07-27)
 [Compare `@uirouter/react` versions 1.0.6 and 1.0.7](https://github.com/ui-router/react/compare/1.0.6...1.0.7)
 
